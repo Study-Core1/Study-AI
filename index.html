@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4f46e5">
+<title>صوّر وحل — مدرّس اللغات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#4f46e5;--indigo-d:#4338ca;--blue:#2563eb;--bg:#f1f5ff;--ink:#1e293b;--muted:#64748b;--line:#cbd5e1;--err:#b91c1c;--errbg:#fef2f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:var(--ink);background:linear-gradient(#e0e7ff,var(--bg) 40%,#f8fafc);min-height:100vh}
+main{max-width:42rem;margin:0 auto;padding:2rem 1rem;display:grid;gap:1.25rem}
+header{text-align:center}
+.logo{display:inline-grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:1rem;background:var(--indigo);color:#fff}
+h1{margin:.75rem 0 .25rem;font-size:2rem;font-weight:800;color:#312e81}
+header p{margin:0;color:var(--muted)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:600;font-size:.9rem;margin-block-end:.5rem}
+.langs{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+@media(min-width:34rem){.langs{grid-template-columns:repeat(4,1fr)}}
+.langs input{position:absolute;opacity:0;pointer-events:none}
+.langs label{display:flex;flex-direction:column;align-items:center;padding:.5rem;border:1px solid var(--line);border-radius:.75rem;background:#fff;cursor:pointer;font-weight:600;font-size:.9rem}
+.langs small{color:var(--muted);font-weight:400;direction:ltr}
+.langs input:checked+label{border-color:var(--indigo);background:#eef2ff;color:var(--indigo-d)}
+.langs input:focus-visible+label{outline:2px solid var(--indigo);outline-offset:2px}
+.zone{border:2px dashed var(--line);border-radius:1rem;background:#fff;padding:1.75rem 1rem;text-align:center;transition:.15s}
+.zone.drag{border-color:var(--indigo);background:#eef2ff}
+.zone svg{width:3rem;height:3rem;color:#818cf8}
+.zone h2{margin:.5rem 0 .25rem;font-size:1.15rem}
+.zone p{margin:0;color:var(--muted);font-size:.9rem}
+.hint{margin-block-start:1rem!important;font-size:.8rem!important}
+.row{display:flex;flex-direction:column;gap:.75rem;margin-block-start:1.25rem}
+@media(min-width:34rem){.row{flex-direction:row;justify-content:center}}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+.btn{padding:.75rem 1.25rem;border-radius:.75rem;font-weight:600;border:1px solid #c7d2fe;background:#fff;color:var(--indigo-d)}
+.btn.primary{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.btn:hover{filter:brightness(.96)}
+.preview{border:1px solid var(--line);border-radius:1rem;background:#fff;overflow:hidden}
+.preview .img{background:#f1f5f9;display:grid;place-items:center;max-height:60vh}
+.preview img{max-width:100%;max-height:60vh;object-fit:contain}
+.bar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.75rem}
+.bar span{direction:ltr;color:var(--muted);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bar .btn{padding:.4rem .75rem;font-size:.85rem}
+.bar .del{color:var(--err);border-color:#fecaca}
+.notice{padding:.75rem;border-radius:.75rem;font-size:.9rem;border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af}
+.notice.error{border-color:#fecaca;background:var(--errbg);color:var(--err)}
+.loading{background:#fff;border:1px solid #e0e7ff;border-radius:1rem;padding:1.25rem;display:grid;gap:.75rem}
+.loading b{color:var(--indigo-d);font-size:.9rem}
+.sk{height:1rem;border-radius:.25rem;background:#e2e8f0;position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent,#fff9,transparent);animation:sh 1.5s infinite}
+@keyframes sh{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.sk::after{animation:none}}
+.solve{width:100%;padding:1rem;border:0;border-radius:.75rem;font-size:1.15rem;font-weight:800;color:#fff;background:linear-gradient(270deg,var(--indigo),var(--blue))}
+.solve:disabled{opacity:.5;cursor:not-allowed}
+.small{text-align:center;color:var(--muted);font-size:.85rem;margin:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="logo" aria-hidden="true">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+    </span>
+    <h1>صوّر وحل</h1>
+    <p>صوّر تمرين اللغة، وسنحله لك ونشرحه بالعربية بكل بساطة.</p>
+  </header>
+
+  <fieldset id="langs" class="langs-wrap">
+    <legend>لغة التمرين</legend>
+    <div class="langs">
+      <div><input type="radio" name="lang" id="l-en" value="en"><label for="l-en">الإنجليزية <small>English</small></label></div>
+      <div><input type="radio" name="lang" id="l-fr" value="fr"><label for="l-fr">الفرنسية <small>Français</small></label></div>
+      <div><input type="radio" name="lang" id="l-es" value="es"><label for="l-es">الإسبانية <small>Español</small></label></div>
+      <div><input type="radio" name="lang" id="l-de" value="de"><label for="l-de">الألمانية <small>Deutsch</small></label></div>
+    </div>
+  </fieldset>
+
+  <div id="error" class="notice error" role="alert" hidden></div>
+
+  <section id="empty" class="zone" aria-label="رفع صورة">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16.5A4.5 4.5 0 0 1 6 8a6 6 0 0 1 11.6 1.5A4 4 0 0 1 18 17.5"/><path d="m12 12 0 8M9 15l3-3 3 3"/></svg>
+    <h2>أضف صورة التمرين</h2>
+    <p>اسحب الصورة وأفلتها هنا، أو اختر إحدى الطرق التالية</p>
+    <div class="row">
+      <button type="button" class="btn primary" id="btn-camera">التقاط صورة</button>
+      <button type="button" class="btn" id="btn-gallery">اختيار من الجهاز</button>
+    </div>
+    <p class="hint">JPG أو PNG أو WebP — الحد الأقصى 5 ميغابايت</p>
+  </section>
+
+  <section id="preview" class="preview" hidden>
+    <div class="img"><img id="img" alt="معاينة صورة التمرين"></div>
+    <div class="bar">
+      <span id="fname"></span>
+      <div style="display:flex;gap:.5rem;flex-shrink:0">
+        <button type="button" class="btn" id="btn-replace">استبدال</button>
+        <button type="button" class="btn del" id="btn-remove">حذف</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="loading" class="loading" role="status" aria-live="polite" hidden>
+    <b>جارٍ التحليل...</b>
+    <div class="sk" style="width:100%"></div><div class="sk" style="width:83%"></div><div class="sk" style="width:66%"></div>
+  </div>
+  <div id="info" class="notice" role="status" hidden>الحل الذكي غير متصل بعد. سيتم تفعيله في المرحلة الثانية.</div>
+
+  <button type="button" id="solve" class="solve" disabled>حل وشرح</button>
+  <p id="solve-hint" class="small">أضف صورة أولاً لتفعيل الزر.</p>
+
+  <input type="file" id="in-camera" accept="image/jpeg,image/png,image/webp" capture="environment" hidden aria-label="التقاط صورة بالكاميرا">
+  <input type="file" id="in-gallery" accept="image/jpeg,image/png,image/webp" hidden aria-label="اختيار صورة من الجهاز">
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const MAX_BYTES = 5 * 1024 * 1024;
+  const TYPES = ["image/jpeg", "image/png", "image/webp"];
+  const LANGS = ["en", "fr", "es", "de"];
+  const $ = (id) => document.getElementById(id);
+
+  // Simple storage (localStorage). Safe if blocked (private mode / file restrictions).
+  const store = {
+    get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { /* ignore */ } }
+  };
+
+  const state = { file: null, url: null, loading: false, timer: null };
+
+  function validate(f) {
+    if (!TYPES.includes(f.type)) return "نوع الملف غير مدعوم. استعمل JPG أو PNG أو WebP.";
+    if (f.size === 0) return "الملف فارغ.";
+    if (f.size > MAX_BYTES) return "حجم الصورة كبير. الحد الأقصى 5 ميغابايت.";
+    return null;
+  }
+
+  function showError(msg) { const e = $("error"); e.textContent = msg || ""; e.hidden = !msg; }
+
+  function handleFile(f) {
+    $("info").hidden = true;
+    const err = validate(f);
+    if (err) { showError(err); return; }
+    showError("");
+    if (state.url) URL.revokeObjectURL(state.url);
+    state.file = f;
+    state.url = URL.createObjectURL(f);
+    render();
+  }
+
+  function removeFile() {
+    if (state.url) URL.revokeObjectURL(state.url);
+    state.file = state.url = null;
+    showError(""); $("info").hidden = true;
+    render();
+  }
+
+  function render() {
+    const has = !!state.file;
+    $("empty").hidden = has;
+    $("preview").hidden = !has;
+    if (has) { $("img").src = state.url; $("fname").textContent = state.file.name; }
+    $("loading").hidden = !state.loading;
+    $("solve").disabled = !has || state.loading;
+    $("solve").textContent = state.loading ? "جارٍ الحل..." : "حل وشرح";
+    $("solve-hint").hidden = has;
+    ["btn-replace", "btn-remove"].forEach((id) => { $(id).disabled = state.loading; });
+    $("langs").disabled = state.loading;
+  }
+
+  function bindPicker(inputId) {
+    $(inputId).addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleFile(f);
+      e.target.value = "";
+    });
+  }
+  bindPicker("in-camera"); bindPicker("in-gallery");
+  $("btn-camera").addEventListener("click", () => $("in-camera").click());
+  $("btn-gallery").addEventListener("click", () => $("in-gallery").click());
+  $("btn-replace").addEventListener("click", () => $("in-gallery").click());
+  $("btn-remove").addEventListener("click", removeFile);
+
+  const zone = $("empty");
+  zone.addEventListener("dragover", (e) => { e.preventDefault(); zone.classList.add("drag"); });
+  zone.addEventListener("dragleave", () => zone.classList.remove("drag"));
+  zone.addEventListener("drop", (e) => {
+    e.preventDefault(); zone.classList.remove("drag");
+    const f = e.dataTransfer && e.dataTransfer.files[0];
+    if (f) handleFile(f);
+  });
+  // Stop the browser from opening the image if it is dropped outside the zone.
+  ["dragover", "drop"].forEach((ev) => window.addEventListener(ev, (e) => e.preventDefault()));
+
+  // Language selection (saved locally)
+  const saved = store.get("lang", "en");
+  const initial = LANGS.includes(saved) ? saved : "en";
+  $("l-" + initial).checked = true;
+  document.querySelectorAll('input[name="lang"]').forEach((r) =>
+    r.addEventListener("change", () => store.set("lang", r.value)));
+
+  // Phase 1 placeholder: simulated wait, NO backend call yet.
+  $("solve").addEventListener("click", () => {
+    state.loading = true; $("info").hidden = true; render();
+    state.timer = setTimeout(() => { state.loading = false; $("info").hidden = false; render(); }, 1500);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
